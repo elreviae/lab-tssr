@@ -46,15 +46,15 @@ Pour que **srv-2025** puisse rejoindre le domaine ***max-tssr.lan***, il doit **
 
 Modifier la configuration réseau de **srv-2025** comme ceci avant de commencer :
 
-- DNS Principal : 192.168.10.251 (Il interroge le contrôleur de domaine existant)
-- DNS Secondaire : 127.0.0.1 ou 1.1.1.1
+- **DNS Principal :** 192.168.10.251 (Il interroge le contrôleur de domaine existant)
+- **DNS Secondaire :** 127.0.0.1 ou 1.1.1.1
 
 **3-** **Installation du rôle AD DS sur Windows Server 2025 :**
 
 Méthode rapide en PowerShell. En ligne de commande PowerShell (Exécuter en tant qu'administrateur) :
-
+```text
 Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
-
+```
 **4- Promotion en tant que Contrôleur de Domaine secondaire :**
 
 Une fois le rôle installé, une notification (le petit drapeau jaune) apparaît dans le Gestionnaire de serveur.
@@ -72,7 +72,7 @@ Cliquer sur "Promouvoir ce serveur en contrôleur de domaine".
 - Choisir le site (par défaut Default-First-Site-Name).
 - Saisir un mot de passe fort pour le mode de restauration des services d'annuaire (DSRM).
 
-**5- Options de réplication :** Dans "Répliquer depuis", tu peux sélectionner spécifiquement ***srv-2022.max-tssr.lan*** ou laisser sur "N'importe quel contrôleur de domaine".
+**5- Options de réplication :** Dans "Répliquer depuis", on peut sélectionner spécifiquement ***srv-2022.max-tssr.lan*** ou laisser sur "N'importe quel contrôleur de domaine".
 
 **6- Vérification des prérequis :** Windows Server 2025 va valider la compatibilité. Windows Server 2025 supporte parfaitement la coexistence avec le niveau fonctionnel 2016/2022.
 
@@ -84,13 +84,19 @@ Une fois le serveur redémarré, la réplication va s'initialiser.
 
 Maintenant que **srv-2025** est un DC fonctionnel, on croise les DNS pour la redondance :
 
-- Sur srv-2022 : DNS Principal = 127.0.0.1, DNS Secondaire = 192.168.10.252
-- Sur srv-2025 : DNS Principal = 127.0.0.1, DNS Secondaire = 192.168.10.251
+- **Sur srv-2022** : DNS Principal = 127.0.0.1, DNS Secondaire = 192.168.10.252
+- **Sur srv-2025** : DNS Principal = 127.0.0.1, DNS Secondaire = 192.168.10.251
 
 **6- Tests de réplication (PowerShell) :**
 
-- Vérifier l'état global de la réplication : repadmin /replsummary
-- Forcer la réplication sur tous les partenaires du DC local : repadmin /syncall /AdeP
+- Vérifier l'état global de la réplication : 
+```text
+repadmin /replsummary
+```
+- Forcer la réplication sur tous les partenaires du DC local : 
+```text
+repadmin /syncall /AdeP
+```
 - Options importantes :
 ```text
 /A : Sync toutes les partitions (All)
