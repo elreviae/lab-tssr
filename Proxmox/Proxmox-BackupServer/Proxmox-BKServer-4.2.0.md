@@ -34,7 +34,8 @@
 ![Image: image_005](./Proxmox-BKServer-4.2.0_images/Image-Add-ProxmoxBackupServer.png)
 
 - Remplir les champs:
-![Image: image_006](./Proxmox-BKServer-4.2.0_images/image-champs-formulaire.png)
+
+![Image: image-champs-formulaire](./Proxmox-BKServer-4.2.0_images/image-champs-formulaire.png)
 
 **4- Mise en place de la sauvegarde :**
 
