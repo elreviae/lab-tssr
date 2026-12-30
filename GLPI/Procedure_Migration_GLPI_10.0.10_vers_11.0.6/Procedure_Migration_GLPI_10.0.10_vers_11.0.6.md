@@ -43,7 +43,7 @@
 ```bash
 cd /tmp
 
-wget [**https://github.com/glpi-project/glpi/releases/download/11.0.6/glpi-11.0.6.tgz**](https://github.com/glpi-project/glpi/releases/download/11.0.6/glpi-11.0.6.tgz)
+wget https://github.com/glpi-project/glpi/releases/download/11.0.6/glpi-11.0.6.tgz
 
 
 tar -xvzf glpi-11.0.6.tgz
