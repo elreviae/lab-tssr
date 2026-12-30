@@ -3,7 +3,7 @@
 ## LAB - FORMATION TSSR 2026 :
 
 
-1. **Configuration Debian 13.x 64bits avec VMWare Workstation Pro 26h1**
+### 1. Configuration Debian 13.x 64bits avec VMWare Workstation Pro 26h1
 
 ```
   Ip : 10.0.0.200 /8
@@ -12,7 +12,7 @@
   Nom : srv-glpi
 ```
 
-2. **Installation de GLPI 11.0.8 :**
+### 2. Installation de GLPI 11.0.8 :
 
 - **Installer les applications nécessaires :** 
 ```text
@@ -26,7 +26,7 @@
 ```text 
     sudo apt install php-{mysql,mbstring,curl,gd,xml,intl,ldap,apcu,xmlrpc,zip,bz2,bcmath} -y
 ```
-3. **Préparation de la base de données**
+### 3. Préparation de la base de données
 
 - **Connexion à maria-db :** 
 ```text
@@ -40,7 +40,7 @@
 ```text  
     grant all privileges on glpi_db.\* to admin_glpi@localhost identified by "MonMotDePasse";
 ```
-4. **Téléchargement de GLPI**
+### 4. Téléchargement de GLPI
 
 - **Dans dossier temporaire /tmp) et télécharger la dernière version stable :**
 
@@ -58,7 +58,7 @@
   sudo chown -R www-data /var/www/html
 ```
 
-5. **Configuration du service web**
+### 5. Configuration du service web
 
 - **Vérifier la version php :** 
 ```text
@@ -121,13 +121,14 @@ sudo a2dissite 000-default.conf
 sudo systemctl restart apache2
 ```
 
-6. **Installation de GLPI via interface web**
+### 6. Installation de GLPI via interface web
 
-    **Accédez à la machine depuis n'importe quel PC sur le même réseau en vous rendant à l'URL suivante :**
-    - http://ip_ou_nom_de_votre_machine_glpi/glpi
-    - <http://10.0.0.200/glpi/>
+**Accédez à la machine depuis n'importe quel PC sur le même réseau en vous rendant à l'URL suivante :**
 
-- **Étapes d'installation :**
+  - http://ip_ou_nom_de_votre_machine_glpi/glpi
+  - <http://10.0.0.200/glpi/>
+
+**Étapes d'installation :**
 
 ![](images/image1.png)
 
@@ -155,11 +156,11 @@ sudo systemctl restart apache2
 
 ![](images/image7.png)
 
-7. **Inventorier le serveur GLPI avec l'agent GLPI**
+### 7. Inventorier le serveur GLPI avec l'agent GLPI :
 
-    **Activer l'inventaire dans GLPI :**  
+**Activer l'inventaire dans GLPI :**  
     
-    **Menu :** « Administration », **sous-menu** « Inventaire », **cochez la case** « Activer l'inventaire » **et cliquez sur** « Sauvegarder ».
+- **Menu :** « Administration », **sous-menu** « Inventaire », **cochez la case** « Activer l'inventaire » **et cliquez sur** « Sauvegarder ».
 
 ![](images/image8.png)
 
@@ -190,11 +191,11 @@ sudo glpi-agent
 
 **![](images/image9.png)Vérification depuis l'interface Web**
 
-8. **Inventorier un serveur Windows 2022 avec l'agent GLPI**
+### 8. Inventorier un serveur Windows 2022 avec l'agent GLPI : 
 
-    Téléchargement de l'agent : GLPI-Agent-1.18-x64.msi
+- Téléchargement de l'agent : GLPI-Agent-1.18-x64.msi
   
-    <https://github.com/glpi-project/glpi-agent/releases/download/1.18/GLPI-Agent-1.18-x64.msi>
+- <https://github.com/glpi-project/glpi-agent/releases/download/1.18/GLPI-Agent-1.18-x64.msi>
 
 
 **Lancement du setup MSI, option « Typical » :**
@@ -214,9 +215,10 @@ sudo glpi-agent
 
 ![](images/image12.png)
 
-9. **Connexion GLPI LDAP – Active Directory Windows Server 2022:**
+### 9. Connexion GLPI LDAP – Active Directory Windows Server 2022:
 
-    **Depuis le menu « Accueil » -> « Configuration » -> « Authentification » -> « Annuaires LDAP ».**  
+**Depuis le menu « Accueil » -> « Configuration » -> « Authentification » -> « Annuaires LDAP ».**  
+
 *La documentation officielle de GLPI indique que le filtre de connexion et les champs d'identification sont spécifiques à Active Directory.*
 
 - **Préconfiguration :** 
@@ -257,10 +259,11 @@ sudo glpi-agent
 - **Champ de l'identifiant :** 
 
   C'est l'attribut que les utilisateurs utiliseront pour se connecter.  
-  Pour Active Directory, c'est samaccountname (Correspond au nom de connexion).
+  Pour Active Directory, c'est « **samaccountname** » (Correspond au nom de connexion).
 - **Champ de synchronisation :** 
 
-    C'est l'identificateur global unique qui permet d'identifier un objet d'un annuaire Active Directory. Pour Active Directory, c'est « objectguid »
+    C'est l'identificateur global unique qui permet d'identifier un objet d'un annuaire Active Directory.
+    Pour Active Directory, c'est « **objectguid** »
 
 ![](images/image13.png)
 
@@ -268,9 +271,9 @@ sudo glpi-agent
 
 ![](images/image14.png)
 
-10. **Importer les utilisateurs depuis Active Directory :**  
+### 10. Importer les utilisateurs depuis Active Directory :
 
-- Depuis le menu « Administration » > « Utilisateurs » > « Liaison annuaire LDAP »  
+**Depuis le menu** « Administration » > « Utilisateurs » > « Liaison annuaire LDAP »  
   \> « Importation de nouveaux utilisateurs »
 
 ![](images/image15.png)
@@ -282,11 +285,11 @@ sudo glpi-agent
 
 ![](images/image17.png)
 
-**Vérification de l'import depuis le menu « *Administration* » > « *Utilisateurs* » :**
+**Vérification de l'import depuis le menu** « *Administration* » > « *Utilisateurs* » :
 
 ![](images/image18.png)
 
-**Test de connexion avec l'utilisateur « *nicolas.brunet* » appartenant à l'O.U « *Tech-Adminsys* » de l'A.D :**
+**Test de connexion avec l'utilisateur** « *nicolas.brunet* » **appartenant à l'O.U** « *Tech-Adminsys* » **de l'A.D :**
 
 ![](images/image19.png)
 
