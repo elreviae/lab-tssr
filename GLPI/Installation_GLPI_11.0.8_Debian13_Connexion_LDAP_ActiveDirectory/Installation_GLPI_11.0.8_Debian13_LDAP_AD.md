@@ -54,7 +54,9 @@
     sudo tar -xvzf glpi-11.0.8.tgz -C /var/www/html
 ```
 - **Utilisateur des services web (nommé _www-data_) propriétaire de ces nouveaux fichiers :**  
+```text 
   sudo chown -R www-data /var/www/html
+```
 
 5. **Configuration du service web**
 
@@ -102,12 +104,22 @@
 ```text
     sudo a2enmod rewrite
 ```
-- **Activation de la configuration de PHP-FPM :** sudo a2enconf php\*-fpm
-- **Désactiver le fichier de configuration par défaut :** sudo a2dissite 000-default.conf
+- **Activation de la configuration de PHP-FPM :** 
+```text 
+sudo a2enconf php\*-fpm
+```
+- **Désactiver le fichier de configuration par défaut :** 
+```text 
+sudo a2dissite 000-default.conf
+```
 - **Activer le fichier de configuration spécialement créé précédemment pour GLPI :**  
+```text 
   sudo a2ensite glpi.conf
-
-- **Redémarrer le service apache2 :** sudo systemctl restart apache2
+```
+- **Redémarrer le service apache2 :** 
+```text 
+sudo systemctl restart apache2
+```
 
 6. **Installation de GLPI via interface web**
 
@@ -129,7 +141,10 @@
 
 **Sélectionnez la base de données dédiée à GLPI (précédemment créée) :**
 
-![](images/image5.png)![](images/image6.png)
+![](images/image6.png)
+
+![](images/image5.png)
+
 
 - **Récapitulatif de l'installation et identifiants / rôles par défaut :**
 
@@ -143,14 +158,15 @@
 7. **Inventorier le serveur GLPI avec l'agent GLPI**
 
     **Activer l'inventaire dans GLPI :**  
-  \=> Menu « Administration », sous-menu « Inventaire », cochez la case « Activer l'inventaire » et cliquez sur « Sauvegarder ».
+    
+    **Menu :** « Administration », **sous-menu** « Inventaire », **cochez la case** « Activer l'inventaire » **et cliquez sur** « Sauvegarder ».
 
 ![](images/image8.png)
 
 **Vérifier qu'elle est la dernière version disponible de l'agent GLPI sur GitHub :**  
   <https://github.com/glpi-project/glpi-agent/releases/latest>
 
-**Une fois la version identifiée (Ici Debian), placez-vous dans */tmp* et téléchargez-la :**  
+**Une fois la version identifiée (Ici Debian), placez-vous dans** */tmp* **et téléchargez-la :**  
 
 ```
 cd /tmp
