@@ -3,7 +3,7 @@
 ## LAB - FORMATION TSSR 2026 :
 
 
-1. **Configuration Debian 13.x 64bits + VMWare Workstation Pro 26h1**
+1. **Configuration Debian 13.x 64bits avec VMWare Workstation Pro 26h1**
 
 ```
   Ip : 10.0.0.200 /8
@@ -196,20 +196,23 @@ sudo glpi-agent
   
     <https://github.com/glpi-project/glpi-agent/releases/download/1.18/GLPI-Agent-1.18-x64.msi>
 
-![](images/image10.png)
 
 **Lancement du setup MSI, option « Typical » :**
 
-![](images/image11.png)
+![](images/image10.png)
+
 
 **Adresse du serveur GLPI dans « Remote targets » :** 
 
 <http://10.0.0.200/glpi/>
 
-![](images/image12.png)
+![](images/image11.png)
+
 
 **Vérification de la communication sur le serveur Windows :**  
   <http://127.0.0.1:62354>
+
+![](images/image12.png)
 
 9. **Connexion GLPI LDAP – Active Directory Windows Server 2022:**
 
@@ -272,15 +275,18 @@ sudo glpi-agent
 
 ![](images/image15.png)
 
-![](images/image16.png)
 **« Rechercher » et « Action » > « Importer » :**
+
+![](images/image16.png)
+
 
 ![](images/image17.png)
 
+**Vérification de l'import depuis le menu « *Administration* » > « *Utilisateurs* » :**
+
 ![](images/image18.png)
 
-**Vérification de l'import depuis le menu « Administration » > « Utilisateurs » :**
-- Test de connexion avec l'utilisateur « *nicolas.brunet* » appartenant à l'O.U « *Tech-Adminsys* » de l'A.D :
+**Test de connexion avec l'utilisateur « *nicolas.brunet* » appartenant à l'O.U « *Tech-Adminsys* » de l'A.D :**
 
 ![](images/image19.png)
 
